@@ -1,0 +1,34 @@
+
+# Java compiled files
+*.class
+
+# Build folders
+build/
+dist/
+target/
+out/
+
+# Tomcat generated files
+work/
+temp/
+logs/
+
+# IDE settings
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Sensitive configuration
+.env
+*.properties

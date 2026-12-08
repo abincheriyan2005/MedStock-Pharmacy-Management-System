@@ -1,0 +1,836 @@
+/* =========================================
+   MEDSTOCK - GRAND COLORFUL UI
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #252b42;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    padding: 25px 15px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #6c4df6,
+            #4932b8,
+            #25205f
+        );
+
+    box-shadow:
+        5px 0 25px rgba(0,0,0,0.15);
+
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    color: white;
+
+    text-align: center;
+
+    font-size: 28px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 35px;
+}
+
+.sidebar h2::before {
+    content: "💊 ";
+}
+
+.sidebar a {
+    display: flex;
+
+    align-items: center;
+
+    padding: 14px 18px;
+
+    margin: 7px 0;
+
+    color: #eeeeff;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.18);
+
+    transform: translateX(6px);
+
+    color: white;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    margin-left: 250px;
+
+    padding: 35px;
+
+    min-height: 100vh;
+}
+
+.main-content h1 {
+    font-size: 32px;
+
+    margin-bottom: 25px;
+
+    color: #25205f;
+}
+
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.top-bar {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+    background: white;
+
+    padding: 20px 25px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 30px rgba(50,40,100,0.08);
+}
+
+.top-bar h1 {
+    margin: 0;
+
+    font-size: 28px;
+}
+
+.top-bar span {
+    background: linear-gradient(
+        135deg,
+        #6c4df6,
+        #e64bd8
+    );
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 25px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 22px;
+
+    margin-bottom: 30px;
+}
+
+.card {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 25px;
+
+    min-height: 150px;
+
+    border-radius: 20px;
+
+    color: white;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.12);
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.18);
+}
+
+.card:nth-child(1) {
+    background:
+        linear-gradient(
+            135deg,
+            #667eea,
+            #764ba2
+        );
+}
+
+.card:nth-child(2) {
+    background:
+        linear-gradient(
+            135deg,
+            #00c6ff,
+            #0072ff
+        );
+}
+
+.card:nth-child(3) {
+    background:
+        linear-gradient(
+            135deg,
+            #f7971e,
+            #ff512f
+        );
+}
+
+.card:nth-child(4) {
+    background:
+        linear-gradient(
+            135deg,
+            #11998e,
+            #38ef7d
+        );
+}
+
+.card h3 {
+    font-size: 16px;
+
+    opacity: 0.9;
+
+    margin-bottom: 20px;
+}
+
+.card p {
+    font-size: 38px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.dashboard-section {
+    margin-top: 30px;
+
+    background: white;
+
+    padding: 28px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 30px rgba(50,40,100,0.08);
+}
+
+.dashboard-section h2 {
+    color: #25205f;
+
+    margin-bottom: 20px;
+}
+
+.quick-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+.quick-actions a {
+    padding: 18px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    color: white;
+
+    border-radius: 14px;
+
+    font-weight: 600;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6c4df6,
+            #e64bd8
+        );
+
+    transition: 0.3s;
+}
+
+.quick-actions a:hover {
+    transform: scale(1.04);
+}
+
+
+/* =========================================
+   FORM BOX
+========================================= */
+
+.form-box {
+    background: white;
+
+    padding: 30px;
+
+    margin-bottom: 30px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 30px rgba(50,40,100,0.08);
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+
+    color: #4932b8;
+}
+
+.form-box input,
+.form-box select {
+    padding: 13px 15px;
+
+    margin: 7px;
+
+    border: 2px solid #e5e7f0;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.form-box input:focus,
+.form-box select:focus {
+    border-color: #6c4df6;
+
+    box-shadow:
+        0 0 0 3px rgba(108,77,246,0.1);
+}
+
+button {
+    padding: 13px 22px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6c4df6,
+            #e64bd8
+        );
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(108,77,246,0.3);
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table-box {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 30px rgba(50,40,100,0.08);
+
+    overflow-x: auto;
+}
+
+.table-box h2 {
+    color: #4932b8;
+
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: separate;
+
+    border-spacing: 0 8px;
+}
+
+th {
+    background: #f0edff;
+
+    color: #4932b8;
+
+    padding: 15px;
+
+    text-align: left;
+}
+
+td {
+    background: #fafaff;
+
+    padding: 14px;
+
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover td {
+    background: #f4f1ff;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.status {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.status.available {
+    background: #d8f8e8;
+
+    color: #12824c;
+}
+
+.status.low {
+    background: #fff0cf;
+
+    color: #b56a00;
+}
+
+.status.expired {
+    background: #ffe0e0;
+
+    color: #c62828;
+}
+
+
+/* =========================================
+   BILL
+========================================= */
+
+.bill-box {
+    max-width: 600px;
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.1);
+}
+
+.bill-box h2 {
+    font-size: 30px;
+
+    color: #4932b8;
+}
+
+.bill-box p {
+    margin: 15px 0;
+}
+
+
+/* =========================================
+   REPORT CARDS
+========================================= */
+
+.report-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.report-card {
+    background: white;
+
+    padding: 28px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(50,40,100,0.08);
+
+    transition: 0.3s;
+}
+
+.report-card:hover {
+    transform: translateY(-5px);
+}
+
+.report-card h3 {
+    color: #4932b8;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-body {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #667eea,
+            #764ba2,
+            #e64bd8
+        );
+}
+
+.login-container {
+    width: 100%;
+
+    max-width: 450px;
+
+    padding: 20px;
+}
+
+.login-box {
+    background: rgba(255,255,255,0.97);
+
+    padding: 45px;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.25);
+
+    text-align: center;
+}
+
+.login-box h1 {
+    font-size: 38px;
+
+    color: #4932b8;
+
+    margin-bottom: 8px;
+}
+
+.login-box h1::before {
+    content: "💊 ";
+}
+
+.subtitle {
+    color: #777;
+
+    margin-bottom: 30px;
+}
+
+.login-box label {
+    display: block;
+
+    text-align: left;
+
+    margin-top: 18px;
+
+    margin-bottom: 7px;
+
+    font-weight: 600;
+
+    color: #444;
+}
+
+.login-box input {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 2px solid #e5e7f0;
+
+    border-radius: 10px;
+
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #6c4df6;
+}
+
+.login-box button {
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 14px;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .cards {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .quick-actions {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .report-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================
+   SALES PAGE - MATCH OTHER MANAGEMENT PAGES
+   ========================================= */
+
+.main-content form,
+.form-section,
+.sales-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+
+/* Sales input fields */
+
+.main-content input[type="text"],
+.main-content input[type="number"],
+.main-content input[type="date"],
+.main-content select {
+    box-sizing: border-box;
+    height: 50px;
+    padding: 0 16px;
+    border: 2px solid #e1e4f2;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #222;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+
+/* Focus */
+
+.main-content input[type="text"]:focus,
+.main-content input[type="number"]:focus,
+.main-content input[type="date"]:focus,
+.main-content select:focus {
+    border-color: #7b4ce2;
+    box-shadow: 0 0 0 3px rgba(123, 76, 226, 0.10);
+}
+
+
+/* Sales button */
+
+.main-content button {
+    height: 50px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7b4ce2, #d946c8);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+.main-content button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(123, 76, 226, 0.25);
+}
+
+
+/* =========================================
+   SALES FORM WIDTHS
+   ========================================= */
+
+#saleId {
+    width: 175px;
+}
+
+#saleMedicineName {
+    width: 230px;
+}
+
+#saleCustomer {
+    width: 175px;
+}
+
+#saleQuantity {
+    width: 175px;
+}
+
+#salePrice {
+    width: 175px;
+}
+
+#saleDate {
+    width: 175px;
+}
+
+
+/* =========================================
+   SALES TABLE
+   ========================================= */
+
+.main-content table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.main-content th {
+    background: #eeeaff;
+    color: #4930b5;
+    font-weight: 700;
+    padding: 16px;
+    text-align: left;
+}
+
+.main-content td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #eeeeF5;
+}
+
+.main-content tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    #saleId,
+    #saleMedicineName,
+    #saleCustomer,
+    #saleQuantity,
+    #salePrice,
+    #saleDate {
+        width: 100%;
+    }
+
+    .main-content form,
+    .form-section,
+    .sales-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}

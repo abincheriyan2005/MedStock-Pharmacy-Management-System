@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedStock - Pharmacy Management System Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .alert-box {
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+            text-align: left;
+        }
+        .alert-danger {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #f87171;
+        }
+        .alert-success {
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+        .login-features {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #555;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="login-body">
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>MED<span>STOCK</span></h1>
+
+            <p class="subtitle">
+                Pharmacy Management System
+            </p>
+
+            <div class="welcome-text">
+                <p style="margin-bottom: 18px; color: #555; font-size: 14px;">
+                    Sign in to access your pharmacy inventory and sales.
+                </p>
+            </div>
+
+            <div id="loginAlert" class="alert-box"></div>
+
+            <form action="login" method="post" id="loginForm">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="e.g. admin" autocomplete="username" required autofocus>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" required>
+
+                <button type="submit" id="loginBtn">Login to MedStock</button>
+            </form>
+
+            <div class="login-features">
+                <span>💊 Medicine</span>
+                <span>📦 Stock</span>
+                <span>💳 Billing</span>
+                <span>📊 Reports</span>
+            </div>
+
+            <p style="margin-top: 25px; font-size: 12px; color: #999;">
+                &copy; 2026 MedStock Pharmacy Management System
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const error = params.get("error");
+        const isLogout = params.get("logout");
+        const alertBox = document.getElementById("loginAlert");
+
+        if (error) {
+            alertBox.className = "alert-box alert-danger";
+            if (error === "InvalidCredentials") {
+                alertBox.textContent = "Invalid username or password. Please try again.";
+            } else if (error === "UsernameRequired") {
+                alertBox.textContent = "Username cannot be empty.";
+            } else if (error === "PasswordRequired") {
+                alertBox.textContent = "Password cannot be empty.";
+            } else if (error === "DatabaseError") {
+                alertBox.textContent = "Database connection error. Please verify database server is running.";
+            } else if (error === "SessionExpired") {
+                alertBox.textContent = "Your session has expired or requires login. Please sign in.";
+            } else {
+                alertBox.textContent = "Authentication error: " + error;
+            }
+            alertBox.style.display = "block";
+        } else if (isLogout === "true") {
+            alertBox.className = "alert-box alert-success";
+            alertBox.textContent = "You have been logged out successfully.";
+            alertBox.style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>
